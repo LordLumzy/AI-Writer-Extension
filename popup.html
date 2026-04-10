@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 340px; background: #0f172a; color: #e2e8f0; font-family: system-ui, sans-serif; }
+    .header { background: #1e293b; padding: 14px 16px; border-bottom: 1px solid #334155; }
+    .header h1 { font-size: 15px; font-weight: 600; color: #f8fafc; }
+    .header p { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .body { padding: 14px; }
+    label { font-size: 11px; font-weight: 500; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px; }
+    select, textarea, button { width: 100%; border-radius: 8px; outline: none; font-family: system-ui; }
+    select { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 8px 10px; font-size: 13px; margin-bottom: 10px; }
+    textarea { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 10px; font-size: 13px; resize: none; height: 90px; line-height: 1.5; }
+    textarea:focus, select:focus { border-color: #6366f1; }
+    button { background: #6366f1; color: white; border: none; padding: 10px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 8px; transition: background 0.2s; }
+    button:hover { background: #4f46e5; }
+    button:disabled { background: #334155; cursor: not-allowed; }
+    .result { margin-top: 10px; background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 10px; font-size: 13px; line-height: 1.6; min-height: 60px; white-space: pre-wrap; }
+    .result-label { font-size: 11px; color: #6366f1; margin-bottom: 4px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>✨ AI Writer Pro</h1>
+    <p>Smart writing assistant for any website</p>
+  </div>
+  <div class="body">
+    <label>Writing Mode</label>
+    <select id="mode">
+      <option value="professional">📧 Professional Email</option>
+      <option value="casual">💬 Casual Message</option>
+      <option value="persuasive">🚀 Persuasive Copy</option>
+      <option value="creative">🎨 Creative Story</option>
+      <option value="technical">⚙️ Technical Writing</option>
+    </select>
+    <label>Your content</label>
+    <textarea id="input" placeholder="Type a few words about what you want to write..."></textarea>
+    <button id="generate" onclick="generateText()">✨ Generate with AI</button>
+    <div class="result" id="output" style="display:none;">
+      <div class="result-label">Generated ✨</div>
+      <span id="resultText"></span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
